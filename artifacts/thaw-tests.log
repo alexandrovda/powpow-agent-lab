@@ -1,0 +1,26 @@
+test_all_negative (test_thaw.ThawTests.test_all_negative) ... ok
+test_all_zero (test_thaw.ThawTests.test_all_zero) ... ok
+test_duplicate_and_unsorted (test_thaw.ThawTests.test_duplicate_and_unsorted) ... ok
+test_duration_and_utc (test_thaw.ThawTests.test_duration_and_utc) ... ok
+test_empty (test_thaw.ThawTests.test_empty) ... ok
+test_extreme_temperatures (test_thaw.ThawTests.test_extreme_temperatures) ... ok
+test_falling_crossing (test_thaw.ThawTests.test_falling_crossing) ... ok
+test_generator (test_thaw.ThawTests.test_generator) ... ok
+test_invalid_pair (test_thaw.ThawTests.test_invalid_pair) ... ok
+test_invalid_temperature (test_thaw.ThawTests.test_invalid_temperature) ... ok
+test_invalid_timestamp (test_thaw.ThawTests.test_invalid_timestamp) ... ok
+test_irregular_intervals (test_thaw.ThawTests.test_irregular_intervals) ... ok
+test_microsecond_crossing (test_thaw.ThawTests.test_microsecond_crossing) ... ok
+test_multiple_periods (test_thaw.ThawTests.test_multiple_periods) ... ok
+test_positive_merges (test_thaw.ThawTests.test_positive_merges) ... ok
+test_rising_crossing (test_thaw.ThawTests.test_rising_crossing) ... ok
+test_single_negative (test_thaw.ThawTests.test_single_negative) ... ok
+test_single_positive (test_thaw.ThawTests.test_single_positive) ... ok
+test_zero_boundaries (test_thaw.ThawTests.test_zero_boundaries) ... ok
+test_zero_plateau (test_thaw.ThawTests.test_zero_plateau) ... ok
+test_zero_touch_splits (test_thaw.ThawTests.test_zero_touch_splits) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.001s
+
+OK
