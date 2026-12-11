@@ -1,0 +1,35 @@
+test_below (test_wind.WindTests.test_below) ... ok
+test_constant_above (test_wind.WindTests.test_constant_above) ... ok
+test_constant_equal (test_wind.WindTests.test_constant_equal) ... ok
+test_constant_extremes_full_datetime_range (test_wind.WindTests.test_constant_extremes_full_datetime_range) ... ok
+test_duplicate (test_wind.WindTests.test_duplicate) ... ok
+test_empty (test_wind.WindTests.test_empty) ... ok
+test_equal_end (test_wind.WindTests.test_equal_end) ... ok
+test_equal_start (test_wind.WindTests.test_equal_start) ... ok
+test_extreme_means_against_exact_vertex_weights (test_wind.WindTests.test_extreme_means_against_exact_vertex_weights) ... ok
+test_falling_crossing (test_wind.WindTests.test_falling_crossing) ... ok
+test_generator (test_wind.WindTests.test_generator) ... ok
+test_invalid_speeds (test_wind.WindTests.test_invalid_speeds) ... ok
+test_invalid_threshold_even_when_empty (test_wind.WindTests.test_invalid_threshold_even_when_empty) ... ok
+test_invalid_timestamp_type (test_wind.WindTests.test_invalid_timestamp_type) ... ok
+test_irregular_weighting (test_wind.WindTests.test_irregular_weighting) ... ok
+test_large_finite_speeds (test_wind.WindTests.test_large_finite_speeds) ... ok
+test_malformed_pairs (test_wind.WindTests.test_malformed_pairs) ... ok
+test_maximum_interior (test_wind.WindTests.test_maximum_interior) ... ok
+test_microseconds (test_wind.WindTests.test_microseconds) ... ok
+test_naive_timestamp (test_wind.WindTests.test_naive_timestamp) ... ok
+test_non_utc_timestamp (test_wind.WindTests.test_non_utc_timestamp) ... ok
+test_noniterable (test_wind.WindTests.test_noniterable) ... ok
+test_peak_only_equal (test_wind.WindTests.test_peak_only_equal) ... ok
+test_rising_crossing (test_wind.WindTests.test_rising_crossing) ... ok
+test_single (test_wind.WindTests.test_single) ... ok
+test_threshold_plateau (test_wind.WindTests.test_threshold_plateau) ... ok
+test_unsorted (test_wind.WindTests.test_unsorted) ... ok
+test_w1_constant_maximum_irregular (test_wind.WindTests.test_w1_constant_maximum_irregular) ... ok
+test_w2_constant_smallest_subnormal (test_wind.WindTests.test_w2_constant_smallest_subnormal) ... ok
+test_zero_speeds (test_wind.WindTests.test_zero_speeds) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.061s
+
+OK

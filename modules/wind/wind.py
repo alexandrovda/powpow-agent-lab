@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from fractions import Fraction
 import math
 from numbers import Real
 from typing import Iterable
@@ -62,10 +63,18 @@ def analyze_wind(
     if len(points) == 1:
         return WindStatistics(points[0][1], maximum, 0.0, 0.0)
     duration = (points[-1][0] - points[0][0]).total_seconds()
-    means, exceedances = [], []
+    weighted_speed = Fraction()
+    duration_microseconds = 0
+    exceedances = []
     for (start, a), (end, b) in zip(points, points[1:]):
         seconds = (end - start).total_seconds()
-        means.append((a / 2 + b / 2) * (seconds / duration))
+        delta = end - start
+        microseconds = ((delta.days * 86400 + delta.seconds) * 1000000
+                        + delta.microseconds)
+        # Exact trapezoid accumulation avoids both intermediate overflow and
+        # premature underflow; round only the final bounded mean to float.
+        weighted_speed += (Fraction(a) + Fraction(b)) * microseconds
+        duration_microseconds += microseconds
         if a > limit and b > limit:
             fraction = 1.0
         elif a <= limit and b <= limit:
@@ -74,5 +83,5 @@ def analyze_wind(
             high, low = max(a, b), min(a, b)
             fraction = (high - limit) / (high - low)
         exceedances.append(seconds * fraction)
-    return WindStatistics(math.fsum(means), maximum,
+    return WindStatistics(float(weighted_speed / (2 * duration_microseconds)), maximum,
                           math.fsum(exceedances), duration)

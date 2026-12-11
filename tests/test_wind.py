@@ -1,4 +1,7 @@
 import unittest
+import sys
+import random
+from fractions import Fraction
 from datetime import datetime, timedelta, timezone
 
 from modules.wind.wind import analyze_wind
@@ -116,6 +119,51 @@ class WindTests(unittest.TestCase):
         result = analyze_wind(self.series((0, 1e308), (2, 1e308)), 0)
         self.assertEqual(result.time_weighted_mean, 1e308)
         self.assertEqual(result.exceedance_seconds, 2)
+
+
+    def test_w1_constant_maximum_irregular(self):
+        times = [0, 8577302, 8959233, 9402862, 17418552]
+        result = analyze_wind(self.series(*[(t, sys.float_info.max) for t in times]), 0)
+        self.assertEqual(result.time_weighted_mean, sys.float_info.max)
+        self.assertEqual(result.maximum_speed, sys.float_info.max)
+        self.assertEqual(result.exceedance_seconds, times[-1])
+        self.assertEqual(result.duration_seconds, times[-1])
+
+    def test_w2_constant_smallest_subnormal(self):
+        result = analyze_wind(self.series((0, 5e-324), (1, 5e-324)), 0)
+        self.assertEqual(result.time_weighted_mean, 5e-324)
+        self.assertEqual(result.maximum_speed, 5e-324)
+        self.assertEqual(result.exceedance_seconds, 1)
+
+    def test_extreme_means_against_exact_vertex_weights(self):
+        rng = random.Random(26)
+        values = [0.0, 5e-324, 1e-323, sys.float_info.min,
+                  1.0, 1e308, sys.float_info.max]
+        origin = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        for case in range(500):
+            gaps = [rng.randint(1, 10000000) for _ in range(rng.randint(1, 20))]
+            speeds = [rng.choice(values) for _ in range(len(gaps) + 1)]
+            times = [0]
+            for gap in gaps:
+                times.append(times[-1] + gap)
+            samples = [(origin + timedelta(microseconds=t), v)
+                       for t, v in zip(times, speeds)]
+            # Independent vertex weights: each interior sample touches two intervals.
+            weights = [gaps[0]] + [a + b for a, b in zip(gaps, gaps[1:])] + [gaps[-1]]
+            expected = float(sum((Fraction(v) * w for v, w in zip(speeds, weights)),
+                                 Fraction()) / (2 * sum(gaps)))
+            with self.subTest(case=case):
+                result = analyze_wind(samples, 0)
+                self.assertEqual(result.time_weighted_mean, expected)
+                self.assertLessEqual(min(speeds), result.time_weighted_mean)
+                self.assertLessEqual(result.time_weighted_mean, max(speeds))
+
+    def test_constant_extremes_full_datetime_range(self):
+        for speed in [0.0, 5e-324, sys.float_info.min, sys.float_info.max]:
+            with self.subTest(speed=speed):
+                result = analyze_wind([(datetime.min.replace(tzinfo=timezone.utc), speed),
+                                       (datetime.max.replace(tzinfo=timezone.utc), speed)], 0)
+                self.assertEqual(result.time_weighted_mean, speed)
 
 
 if __name__ == '__main__':

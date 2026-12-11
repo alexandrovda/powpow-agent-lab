@@ -1,0 +1,28 @@
+Excerpt from pre-fix test run; other failing subtests omitted.
+
+ERROR: test_w1_constant_maximum_irregular (test_wind.WindTests.test_w1_constant_maximum_irregular)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/paperclip/projects/powpow-agent-lab/.paperclip/worktrees/POW-26-f5-5-1-wind-code-review-w1-w2-pow-25/tests/test_wind.py", line 126, in test_w1_constant_maximum_irregular
+    result = analyze_wind(self.series(*[(t, sys.float_info.max) for t in times]), 0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperclip/projects/powpow-agent-lab/.paperclip/worktrees/POW-26-f5-5-1-wind-code-review-w1-w2-pow-25/modules/wind/wind.py", line 77, in analyze_wind
+    return WindStatistics(math.fsum(means), maximum,
+                          ^^^^^^^^^^^^^^^^
+OverflowError: intermediate overflow in fsum
+
+
+======================================================================
+FAIL: test_w2_constant_smallest_subnormal (test_wind.WindTests.test_w2_constant_smallest_subnormal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/paperclip/projects/powpow-agent-lab/.paperclip/worktrees/POW-26-f5-5-1-wind-code-review-w1-w2-pow-25/tests/test_wind.py", line 134, in test_w2_constant_smallest_subnormal
+    self.assertEqual(result.time_weighted_mean, 5e-324)
+AssertionError: 0.0 != 5e-324
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.047s
+
+FAILED (failures=178, errors=1)
+
+Full run summary: Ran 30 tests; FAILED (failures=178, errors=1).
