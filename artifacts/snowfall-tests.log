@@ -1,0 +1,30 @@
+test_additivity (test_snowfall.SnowfallTests.test_additivity) ... ok
+test_constant (test_snowfall.SnowfallTests.test_constant) ... ok
+test_cross_segments (test_snowfall.SnowfallTests.test_cross_segments) ... ok
+test_duplicate_and_unsorted (test_snowfall.SnowfallTests.test_duplicate_and_unsorted) ... ok
+test_empty (test_snowfall.SnowfallTests.test_empty) ... ok
+test_empty_bounded (test_snowfall.SnowfallTests.test_empty_bounded) ... ok
+test_exact_endpoint (test_snowfall.SnowfallTests.test_exact_endpoint) ... ok
+test_generator (test_snowfall.SnowfallTests.test_generator) ... ok
+test_invalid_bounds (test_snowfall.SnowfallTests.test_invalid_bounds) ... ok
+test_invalid_rate_types (test_snowfall.SnowfallTests.test_invalid_rate_types) ... ok
+test_invalid_rate_values (test_snowfall.SnowfallTests.test_invalid_rate_values) ... ok
+test_invalid_timestamp (test_snowfall.SnowfallTests.test_invalid_timestamp) ... ok
+test_irregular (test_snowfall.SnowfallTests.test_irregular) ... ok
+test_linear (test_snowfall.SnowfallTests.test_linear) ... ok
+test_malformed_pairs (test_snowfall.SnowfallTests.test_malformed_pairs) ... ok
+test_microseconds (test_snowfall.SnowfallTests.test_microseconds) ... ok
+test_overflow (test_snowfall.SnowfallTests.test_overflow) ... ok
+test_partial_segment (test_snowfall.SnowfallTests.test_partial_segment) ... ok
+test_single (test_snowfall.SnowfallTests.test_single) ... ok
+test_single_outside (test_snowfall.SnowfallTests.test_single_outside) ... ok
+test_start_only (test_snowfall.SnowfallTests.test_start_only) ... ok
+test_timestamp_type (test_snowfall.SnowfallTests.test_timestamp_type) ... ok
+test_validation_outside_requested_interval (test_snowfall.SnowfallTests.test_validation_outside_requested_interval) ... ok
+test_zero_rates (test_snowfall.SnowfallTests.test_zero_rates) ... ok
+test_zero_width (test_snowfall.SnowfallTests.test_zero_width) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.001s
+
+OK
